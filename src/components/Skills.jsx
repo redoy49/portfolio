@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import {
   SiReact,
   SiTailwindcss,
@@ -49,7 +49,7 @@ const Skills = () => {
         <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-white to-transparent z-10" />
         <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-white to-transparent z-10" />
 
-        <motion.div
+        <Motion.div
           className="flex gap-14 items-center"
           animate={{ x: ["0%", "-50%"] }}
           transition={{
@@ -71,7 +71,7 @@ const Skills = () => {
               </p>
             </div>
           ))}
-        </motion.div>
+        </Motion.div>
       </div>
     </section>
   );

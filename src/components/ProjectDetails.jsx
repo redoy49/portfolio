@@ -1,41 +1,19 @@
 // ProjectDetails.jsx
-import React, { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { supabase } from "../lib/supabase";
+import React, { useEffect } from "react";
+import { useParams } from "react-router-dom";
+import { HashLink } from "react-router-hash-link";
 import { FaLink, FaArrowLeft, FaGithub } from "react-icons/fa";
 import { HiOutlineLightBulb } from "react-icons/hi";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
+import { projects } from "../data/projects";
 
 const ProjectDetails = () => {
-  const { name } = useParams(); // slug of project
-  const navigate = useNavigate();
-
-  const [project, setProject] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const { name } = useParams();
+  const project = projects.find((p) => p.slug === name) || null;
 
   useEffect(() => {
-    const fetchProject = async () => {
-      const { data, error } = await supabase
-        .from("projects")
-        .select("*")
-        .eq("slug", name)
-        .single(); // get single project by slug
-
-      if (error) {
-        console.error(error);
-        setProject(null);
-      } else {
-        setProject(data);
-      }
-
-      setLoading(false);
-    };
-
-    fetchProject();
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, [name]);
-
-  if (loading)
-    return <p className="text-center mt-20 text-xl">Loading...</p>;
 
   if (!project)
     return (
@@ -65,33 +43,34 @@ const ProjectDetails = () => {
   };
 
   return (
-    <motion.section
+    <Motion.section
       className="w-full max-w-[1200px] mx-auto px-5 py-20"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
     >
       {/* Back Button */}
-      <motion.button
-        onClick={() => navigate("/#projects")}
-        className="mb-6 inline-flex items-center gap-2 text-[#7081C8] hover:underline"
-        variants={itemVariants}
-        whileHover={{ x: -5 }}
-      >
-        <FaArrowLeft /> Back to Projects
-      </motion.button>
+      <Motion.div variants={itemVariants} whileHover={{ x: -5 }} className="mb-6 inline-block">
+        <HashLink
+          smooth
+          to="/#projects"
+          className="inline-flex items-center gap-2 text-[#7081C8] hover:underline"
+        >
+          <FaArrowLeft /> Back to Projects
+        </HashLink>
+      </Motion.div>
 
       {/* Project Title */}
-      <motion.h1
+      <Motion.h1
         className="text-3xl md:text-4xl font-bold mb-6 text-[#7081C8]"
         variants={itemVariants}
       >
         {project.name}
-      </motion.h1>
+      </Motion.h1>
 
       {/* Project Image */}
       {project.image_url && (
-        <motion.img
+        <Motion.img
           src={project.image_url}
           alt={project.name}
           className="w-full rounded-lg mb-6 object-contain aspect-video"
@@ -103,32 +82,32 @@ const ProjectDetails = () => {
       )}
 
       {/* Description */}
-      <motion.p
+      <Motion.p
         className="text-gray-700 text-lg mb-6 leading-relaxed"
         variants={itemVariants}
       >
         {project.description}
-      </motion.p>
+      </Motion.p>
 
       {/* Tech Stack */}
-      <motion.div className="mb-6" variants={containerVariants}>
+      <Motion.div className="mb-6" variants={containerVariants}>
         <h3 className="text-xl font-semibold text-[#7081C8] mb-3">Technologies Used</h3>
         <div className="flex flex-wrap gap-2">
           {project.tech_stack?.map((tech, i) => (
-            <motion.span
+            <Motion.span
               key={i}
               className="px-3 py-1 bg-gray-200 rounded-full text-sm font-medium"
               variants={itemVariants}
               whileHover={{ scale: 1.1 }}
             >
               {tech}
-            </motion.span>
+            </Motion.span>
           ))}
         </div>
-      </motion.div>
+      </Motion.div>
 
       {/* Live & GitHub Links */}
-      <motion.div className="flex flex-wrap gap-4 mb-10" variants={itemVariants}>
+      <Motion.div className="flex flex-wrap gap-4 mb-10" variants={itemVariants}>
         {project.live_link && (
           <a
             href={project.live_link}
@@ -146,15 +125,25 @@ const ProjectDetails = () => {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-full transition"
           >
-            <FaGithub /> GitHub Code
+            <FaGithub /> {project.github_server_link ? "GitHub Client" : "GitHub Code"}
           </a>
         )}
-      </motion.div>
+        {project.github_server_link && (
+          <a
+            href={project.github_server_link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-full transition"
+          >
+            <FaGithub /> GitHub Server
+          </a>
+        )}
+      </Motion.div>
 
       {/* Challenges & Future Plans */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
         {project.challenges && (
-          <motion.div
+          <Motion.div
             className="bg-white p-6 rounded-lg shadow-sm border border-gray-100 flex flex-col h-full"
             variants={cardVariants}
             initial="hidden"
@@ -172,11 +161,11 @@ const ProjectDetails = () => {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </Motion.div>
         )}
 
         {project.future_plans && (
-          <motion.div
+          <Motion.div
             className="bg-white p-6 rounded-lg shadow-md border border-gray-100 flex flex-col h-full"
             variants={cardVariants}
             initial="hidden"
@@ -194,10 +183,10 @@ const ProjectDetails = () => {
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </Motion.div>
         )}
       </div>
-    </motion.section>
+    </Motion.section>
   );
 };
 
