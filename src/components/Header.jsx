@@ -1,5 +1,5 @@
 import React from "react";
-import profilePhoto from "../assets/images/redoy-profile.png";
+import profilePhoto from "../assets/images/redoy-profile.webp";
 import arrowIcon from "../assets/images/arrow-icon-dark.png";
 
 const Header = () => {

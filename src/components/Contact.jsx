@@ -10,21 +10,27 @@ const Contact = () => {
 
   const sendEmail = (e) => {
     e.preventDefault();
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      toast.error(
+        "Email service is not configured yet. Please email mdredoyhasan49@gmail.com directly."
+      );
+      return;
+    }
+
     setLoading(true);
 
     emailjs
-      .sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        form.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-      )
+      .sendForm(serviceId, templateId, form.current, publicKey)
       .then(() => {
         toast.success("Message sent successfully!");
         form.current.reset();
       })
       .catch((error) => {
-        console.error("EmailJS error:", error.text);
+        console.error("EmailJS error:", error?.text || error);
         toast.error("Something went wrong. Try again.");
       })
       .finally(() => setLoading(false));

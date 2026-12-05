@@ -1,7 +1,7 @@
-import dripxImg from "../assets/images/projects/dripx.png";
-import banglaTypeImg from "../assets/images/projects/banglatype.png";
-import sportshubImg from "../assets/images/projects/sportshub.png";
-import voicebridgeImg from "../assets/images/projects/voicebridge.png";
+import dripxImg from "../assets/images/projects/dripx.webp";
+import banglaTypeImg from "../assets/images/projects/banglatype.webp";
+import sportshubImg from "../assets/images/projects/sportshub.webp";
+import voicebridgeImg from "../assets/images/projects/voicebridge.webp";
 
 export const projects = [
   {

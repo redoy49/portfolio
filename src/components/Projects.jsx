@@ -34,7 +34,7 @@ const Projects = () => {
               <h3 className="text-2xl lg:text-3xl font-semibold text-[#7081C8]">
                 {project.name}
               </h3>
-              <p className="text-gray-700 text-justify">
+              <p className="text-gray-700 text-left leading-relaxed">
                 {project.description}
               </p>
 

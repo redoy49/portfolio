@@ -9,7 +9,7 @@ const Footer = () => {
 
         {/* Left Text */}
         <p className="text-sm text-gray-600 text-center md:text-left">
-          &copy; {new Date().getFullYear()} Redoy Al Hasan. All rights reserved.
+          &copy; {new Date().getFullYear()} Mohin Ridoy. All rights reserved.
         </p>
 
         {/* Social Icons */}
