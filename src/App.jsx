@@ -9,10 +9,6 @@ import Projects from "./components/Projects.jsx";
 import Skills from "./components/Skills";
 import ProjectDetails from "./components/ProjectDetails";
 
-import Dashboard from "./dashboard/Dashboard";
-import DashboardAddProject from "./dashboard/AddProject";
-import ProjectTable from "./dashboard/ProjectTable";
-
 import { Route, Routes } from "react-router-dom";
 
 function App() {
@@ -21,7 +17,6 @@ function App() {
       <Navbar />
 
       <Routes>
-        {/* Public Routes */}
         <Route
           path="/"
           element={
@@ -38,12 +33,6 @@ function App() {
         />
 
         <Route path="/projects/:name" element={<ProjectDetails />} />
-
-        {/* Dashboard Routes (no auth) */}
-        <Route path="/dashboard" element={<Dashboard />}>
-          <Route path="add-project" element={<DashboardAddProject />} />
-          <Route path="projects" element={<ProjectTable />} />
-        </Route>
       </Routes>
     </>
   );

@@ -1,15 +1,18 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 import {
+  SiNextdotjs,
+  SiTypescript,
   SiReact,
   SiTailwindcss,
+  SiPostgresql,
+  SiDrizzle,
   SiFirebase,
   SiJavascript,
   SiMongodb,
   SiNodedotjs,
   SiExpress,
-  SiShadcnui,
-  SiDaisyui,
+  SiStripe,
   SiOpenai,
   SiVercel,
   SiFramer,
@@ -17,19 +20,22 @@ import {
 } from "react-icons/si";
 
 const skills = [
+  { name: "Next.js", icon: <SiNextdotjs color="#000000" /> },
+  { name: "TypeScript", icon: <SiTypescript color="#3178C6" /> },
   { name: "React", icon: <SiReact color="#61DAFB" /> },
   { name: "TailwindCSS", icon: <SiTailwindcss color="#06B6D4" /> },
-  { name: "Firebase", icon: <SiFirebase color="#FFCA28" /> },
   { name: "JavaScript", icon: <SiJavascript color="#F7DF1E" /> },
-  { name: "MongoDB", icon: <SiMongodb color="#47A248" /> },
   { name: "Node.js", icon: <SiNodedotjs color="#339933" /> },
   { name: "Express", icon: <SiExpress color="#000000" /> },
-  { name: "Shadcn/UI", icon: <SiShadcnui color="#000000" /> },
-  { name: "DaisyUI", icon: <SiDaisyui color="#EC4899" /> },
+  { name: "PostgreSQL", icon: <SiPostgresql color="#4169E1" /> },
+  { name: "Drizzle ORM", icon: <SiDrizzle color="#84CC16" /> },
+  { name: "MongoDB", icon: <SiMongodb color="#47A248" /> },
+  { name: "Firebase", icon: <SiFirebase color="#FFCA28" /> },
+  { name: "Stripe", icon: <SiStripe color="#635BFF" /> },
   { name: "Vercel", icon: <SiVercel color="#000000" /> },
   { name: "Framer Motion", icon: <SiFramer color="#FFBF00" /> },
   { name: "GitHub", icon: <SiGithub color="#181717" /> },
-  { name: "OpenAI API", icon: <SiOpenai color="#09122C" /> },
+  { name: "OpenAI / AI SDK", icon: <SiOpenai color="#09122C" /> },
 ];
 
 const duplicatedSkills = [...skills, ...skills];
@@ -49,7 +55,7 @@ const Skills = () => {
         <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-white to-transparent z-10" />
         <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-white to-transparent z-10" />
 
-        <motion.div
+        <Motion.div
           className="flex gap-14 items-center"
           animate={{ x: ["0%", "-50%"] }}
           transition={{
@@ -71,7 +77,7 @@ const Skills = () => {
               </p>
             </div>
           ))}
-        </motion.div>
+        </Motion.div>
       </div>
     </section>
   );
